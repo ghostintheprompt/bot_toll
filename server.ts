@@ -129,9 +129,9 @@ function createBotEntry(fingerprint: string, ua: string, ip: string) {
   };
 }
 
-async function startServer() {
+export function createApp() {
   const app = express();
-  const PORT = 3000;
+  app.set("trust proxy", false); // Reject unverified X-Forwarded-For spoofing by default
 
   // 1. Robots.txt with contractual trap
   app.get("/robots.txt", (req, res) => {
@@ -395,6 +395,13 @@ async function startServer() {
   });
   */
 
+  return app;
+}
+
+async function startServer() {
+  const app = createApp();
+  const PORT = Number(process.env.PORT || 3000);
+
   // Front-end Handling (Vite Dashboard)
   if (process.env.NODE_ENV !== "production") {
     const vite = await createViteServer({ server: { middlewareMode: true }, appType: "spa" });
@@ -410,4 +417,6 @@ async function startServer() {
   });
 }
 
-startServer();
+if (import.meta.url === `file://${process.argv[1]}`) {
+  startServer();
+}
