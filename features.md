@@ -40,7 +40,7 @@ The CyberSOC layer monitors and logs the following incident types:
 - **PAYMENT_VERIFIED**: Session egress authorized.
 
 ## 4. Neural Deterrence Engine
-Powered by **Gemini-1.5-Flash**, the system generates high-entropy spectral poison in real-time to pollute the training sets of unauthorized LLM scrapers.
+Powered by **Gemini 3.8 Flash**, the system generates high-entropy spectral poison in real-time to pollute the training sets of unauthorized LLM scrapers.
 
 ---
 _Registry maintained by Ghost In The Prompt — April 2026_
